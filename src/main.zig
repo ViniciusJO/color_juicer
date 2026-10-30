@@ -315,8 +315,9 @@ pub fn main(init: std.process.Init) !void {
         &input_image.width,
         &input_image.height,
         &input_image.channels,
-        0
+        3
     );
+    if(3 != input_image.channels) return error.Channels;
     if(null == input_c_ptr) return error.ImageLoadError;
     input_image.pixels = input_c_ptr[0..@as(usize, @intCast(input_image.width*input_image.height*input_image.channels))];
     defer std.c.free(input_c_ptr);
