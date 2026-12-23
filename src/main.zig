@@ -116,7 +116,7 @@ fn compute_means(ms: *[]Mean, min_dist: f64) bool {
     for (ms.*) |*m| {
         if (m.*.dist <= min_dist) continue;
 
-        var sum: [4]usize = .{0} ** 4;
+        var sum: [4]usize = @splat(0);
         for (m.*.colors.items) |color| {
             sum[0] += color[0];
             sum[1] += color[1];

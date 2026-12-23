@@ -256,6 +256,8 @@ foreground = #C2D9FF
 accent     = #A28762
 ```
 
+If needed, the `#` character can be used to concat the paceholder with a literal continuation with no spaces. For example, the template engine would spill `#EFD6A4` as %%p1. If you need to add the alpha information to have `#EFD6A455` you cannot do `%%p155` because it will try to find the 115th color that certainly do not exists. To achive it use the concatenation: `%%p1#55`. It will stop the parsing of the color index and remove the `#`, giving the output `#EFD6A455`.
+
 While generating, the tool prints the resolved template/output paths and a small colored tree of every file/directory it visits, so you can confirm what was written before trusting the result.
 
 ## Project layout

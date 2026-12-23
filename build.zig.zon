@@ -3,8 +3,8 @@
     .version = "0.16.0",
     .dependencies = .{
         .args = .{
-            .url = "git+https://github.com/ikskuh/zig-args?ref=master#fae95c8350c8791752392cc24efa17b5b8b9275b",
-            .hash = "args-0.0.0-CiLiqrjgAAAJ1dlySoNHUhYpX1btAdDU2Rr4Ls61VTbO",
+            .url = "git+https://github.com/ViniciusJO/zig-args.git#9ee11b54e2c6c3ea00fba1bb45befc931fbe5e5b",
+            .hash = "args-0.0.0-CiLiqprhAABYkJ9NmjH4Zp4Hnfyt7CyEMlYHW_PA7wRV",
         },
     },
     .paths = .{""},

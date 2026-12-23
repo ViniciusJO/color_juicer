@@ -42,9 +42,12 @@ pub fn generate_from_template(allocator: std.mem.Allocator, io: std.Io, template
     for(content, 0..) |c,i| {
         if(is_capturing) {
             if(c == '%') { continue; }
-            else if(!is_capturable(c)) {
+            else if(!is_capturable(c) or c == '#') {
                 const cc = capture_to_text(capture, pallet);
-                out = try std.fmt.allocPrint(allocator, "{s}{s}{c}", .{ out, cc, c });
+                out = if(c != '#')
+                    try std.fmt.allocPrint(allocator, "{s}{s}{c}", .{ out, cc, c })
+                else
+                    try std.fmt.allocPrint(allocator, "{s}{s}", .{ out, cc });
                 is_capturing = false;
                 capture = "";
                 continue;
